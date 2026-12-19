@@ -273,7 +273,10 @@ zeige();
 
 /* Offline-Speicher für das Tablet (wird in Vorschauen ignoriert) */
 if('serviceWorker' in navigator && location.protocol==='https:'){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(()=>{});
+  /* Kommt eine neue Fassung an, einmal neu laden, damit Oma sie gleich sieht */
+  let schonNeu = !navigator.serviceWorker.controller;  /* beim allerersten Start nicht neu laden */
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if(schonNeu) return; schonNeu = true; location.reload(); });
 }
 }
 </script>
