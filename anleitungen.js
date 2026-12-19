@@ -190,6 +190,13 @@ window.HELFERLI = {
       bild: "bilder/kachel-superillu.jpg",
       icon: "zeitung",
       farbe: "#c8323c"
+    },
+    {
+      titel: "Sächsische Zeitung lesen",
+      url: "https://epaper.saechsische.de/",
+      bild: "bilder/kachel-sz.jpg",
+      icon: "zeitung",
+      farbe: "#0f6b74"
     }
   ]
 };
