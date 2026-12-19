@@ -113,6 +113,7 @@ main.fix{height:100vh;height:100dvh}
 <main id="app" aria-live="polite">Omas Helferli wird geladen …</main>
 
 <script src="anleitungen.js"></script>
+<script src="toene.js"></script>
 <script>
 {
 const D = window.HELFERLI;
@@ -140,9 +141,25 @@ let stimme = null;
 function stimmeWaehlen(){ if(!sprache) return; const v = sprache.getVoices(); stimme = v.find(x=>/^de(-|_|$)/i.test(x.lang)) || null; }
 if (sprache){ stimmeWaehlen(); sprache.onvoiceschanged = stimmeWaehlen; }
 let liestVor = false;
+let ton = null;                     /* aufgenommene Stimme aus dem Ordner ton */
+function sprechText(s){ let t=s.text.trim(); if(s.tipp){ if(!/[.!?“"]$/.test(t)) t+='.'; t+=' Tipp: '+s.tipp.trim(); } return t; }
+function aus(knopf){ liestVor=false; if(ton){ ton.pause(); ton=null; } if(sprache) sprache.cancel(); setzeKnopf(knopf,false); }
 function sprich(text, knopf){
-  if(!sprache) return;
-  if(liestVor){ liestVor=false; sprache.cancel(); setzeKnopf(knopf,false); return; }
+  if(liestVor){ aus(knopf); return; }
+  aus(knopf);
+  const datei = (window.TOENE||{})[text];
+  if(datei){                        /* zuerst die aufgenommene Stimme */
+    ton = new Audio(datei); ton.volume = 1;
+    ton.onended = () => aus(knopf);
+    ton.onerror = () => { ton=null; tabletStimme(text, knopf); };
+    liestVor = true; setzeKnopf(knopf,true);
+    ton.play().catch(() => { ton=null; tabletStimme(text, knopf); });
+    return;
+  }
+  tabletStimme(text, knopf);
+}
+function tabletStimme(text, knopf){
+  if(!sprache){ liestVor=false; setzeKnopf(knopf,false); return; }
   sprache.cancel();                 /* hängengebliebene Ausgabe beenden (iOS/Android) */
   if(!stimme) stimmeWaehlen();
   const u = new SpeechSynthesisUtterance(text);
@@ -152,7 +169,7 @@ function sprich(text, knopf){
   try{ sprache.speak(u); sprache.resume(); }catch(e){ liestVor=false; setzeKnopf(knopf,false); }
 }
 function setzeKnopf(k, an){ if(!k) return; k.innerHTML = an ? ICON.stopp+'Aufhören' : ICON.laut+'Vorlesen'; }
-function still(){ if(sprache) sprache.cancel(); }
+function still(){ liestVor=false; if(ton){ ton.pause(); ton=null; } if(sprache) sprache.cancel(); }
 
 /* ---------- Hilfsfunktionen ---------- */
 const bereich = id => D.bereiche.find(b=>b.id===id);
@@ -196,7 +213,7 @@ function schritt(b, a, n){
         <div class="txt">
         <p>${esc(s.text)}</p>
         ${s.tipp?`<div class="tipp">${ICON.licht}<span>${esc(s.tipp)}</span></div>`:''}
-        ${sprache?`<button class="vorlesen" id="vorlesen">${ICON.laut}Vorlesen</button>`:''}
+        ${(sprache||window.TOENE)?`<button class="vorlesen" id="vorlesen">${ICON.laut}Vorlesen</button>`:''}
         </div>
       </div>
       <div class="knoepfe">
@@ -206,7 +223,7 @@ function schritt(b, a, n){
       ${a.entwurf?'<p class="entwurf">Entwurf: Familie prüft diese Schritte noch am Gerät.</p>':''}
     </div>`;
   const vl = document.getElementById('vorlesen');
-  if(vl) vl.onclick = () => sprich(s.text + (s.tipp ? '. Tipp: ' + s.tipp : ''), vl);
+  if(vl) vl.onclick = () => sprich(sprechText(s), vl);
   document.getElementById('vor').onclick = () => n>0 && geh(`${a.id}--${n}`);
   document.getElementById('nach').onclick = () => geh(letzter ? `${a.id}--fertig` : `${a.id}--${n+2}`);
 }
