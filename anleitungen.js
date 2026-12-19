@@ -109,14 +109,14 @@ window.HELFERLI = {
       farbe: "#8a3a8f",
       anleitungen: [
         {
-          id: "radio-jump",
-          titel: "MDR JUMP mit Alexa",
+          id: "radio-sachsen",
+          titel: "MDR SACHSEN Leipzig mit Alexa",
           untertitel: "Dein Radio einschalten",
           entwurf: true,
           schritte: [
             { text: "Geh zu Alexa, dem kleinen Bildschirm mit Lautsprecher.", bild: "bilder/echo-show.jpg", tipp: "Du musst nichts drücken. Alexa hört auf deine Stimme." },
             { text: "Sag langsam und deutlich: „Alexa, mein Radio.“", bild: "bilder/echo-show.jpg", tipp: "Wenn Alexa zuhört, leuchtet unten am Bildschirm ein blauer Streifen." },
-            { text: "Kommt nicht MDR JUMP? Dann sag den ganzen Satz: „Alexa, spiele MDR Dschamp.“", tipp: "Sprich es so, wie es dasteht: M-D-R Dschamp. So heißt der Sender MDR JUMP." },
+            { text: "Kommt nicht MDR SACHSEN? Dann sag den ganzen Satz: „Alexa, starte MDR SACHSEN und spiele den Livestream für Leipzig.“", tipp: "Sag den Satz in Ruhe bis zum Ende. Dann hörst du auch die Nachrichten aus Leipzig." },
             { text: "Zu leise oder zu laut? Sag: „Alexa, lauter.“ oder „Alexa, leiser.“", tipp: "Du kannst auch eine Zahl sagen, zum Beispiel: „Alexa, Lautstärke 5.“" },
             { text: "Zum Ausschalten sag: „Alexa, stopp.“" }
           ]
