@@ -141,7 +141,7 @@ let stimme = null;
 function stimmeWaehlen(){ if(!sprache) return; const v = sprache.getVoices(); stimme = v.find(x=>/^de(-|_|$)/i.test(x.lang)) || null; }
 if (sprache){ stimmeWaehlen(); sprache.onvoiceschanged = stimmeWaehlen; }
 let liestVor = false;
-let ton = null;                     /* aufgenommene Stimme aus dem Ordner ton */
+let ton = null;                     /* aufgenommene Stimme aus dem Ordner ton2 */
 function sprechText(s){ let t=s.text.trim(); if(s.tipp){ if(!/[.!?“"]$/.test(t)) t+='.'; t+=' Tipp: '+s.tipp.trim(); } return t; }
 function aus(knopf){ liestVor=false; if(ton){ ton.pause(); ton=null; } if(sprache) sprache.cancel(); setzeKnopf(knopf,false); }
 function sprich(text, knopf){
