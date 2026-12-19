@@ -109,14 +109,14 @@ window.HELFERLI = {
       farbe: "#8a3a8f",
       anleitungen: [
         {
-          id: "radio-psr",
-          titel: "Radio PSR mit Alexa",
-          untertitel: "Den Leipziger Sender einschalten",
+          id: "radio-jump",
+          titel: "MDR JUMP mit Alexa",
+          untertitel: "Dein Radio einschalten",
           entwurf: true,
           schritte: [
             { text: "Geh zu Alexa, dem kleinen Bildschirm mit Lautsprecher.", bild: "bilder/echo-show.jpg", tipp: "Du musst nichts drücken. Alexa hört auf deine Stimme." },
             { text: "Sag langsam und deutlich: „Alexa, mein Radio.“", bild: "bilder/echo-show.jpg", tipp: "Wenn Alexa zuhört, leuchtet unten am Bildschirm ein blauer Streifen." },
-            { text: "Kommt nicht Radio PSR Leipzig? Dann sag den ganzen Satz: „Alexa, spiele Radio PSR Leipzig auf Tjun-Inn.“", tipp: "Sprich es so, wie es dasteht: Tjun-Inn. Das Wort ist wichtig, dann kommt genau der Leipziger Sender." },
+            { text: "Kommt nicht MDR JUMP? Dann sag den ganzen Satz: „Alexa, spiele MDR Dschamp.“", tipp: "Sprich es so, wie es dasteht: M-D-R Dschamp. So heißt der Sender MDR JUMP." },
             { text: "Zu leise oder zu laut? Sag: „Alexa, lauter.“ oder „Alexa, leiser.“", tipp: "Du kannst auch eine Zahl sagen, zum Beispiel: „Alexa, Lautstärke 5.“" },
             { text: "Zum Ausschalten sag: „Alexa, stopp.“" }
           ]

@@ -67,10 +67,12 @@ main.fix{height:100vh;height:100dvh}
 /* Schritt-Ansicht */
 .oben{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-bottom:14px}
 .anl-titel{font-size:clamp(26px,3vw,32px);color:var(--leise);margin:0;font-weight:700}
-.punkte{display:flex;gap:10px;flex-wrap:wrap;margin:0}
-.punkte i{width:26px;height:26px;border-radius:50%;background:var(--rand)}
-.punkte i.an{background:var(--f)}
-.zaehler{font-size:clamp(28px,3.4vw,34px);font-weight:700;margin:0;width:100%}
+.fortschritt{width:100%;display:flex;flex-direction:column;gap:8px}
+.fortschritt .zeile{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:clamp(26px,3.2vw,32px);font-weight:700}
+.fortschritt .prozent{color:var(--f)}
+.balken{position:relative;height:30px;border-radius:15px;background:var(--rand);overflow:hidden}
+.balken .voll{position:absolute;inset:0 auto 0 0;background:var(--f);border-radius:15px;transition:width .4s ease}
+.balken .teil{position:absolute;top:0;bottom:0;width:4px;background:var(--karte);opacity:.9}
 .schritt{background:var(--karte);border:3px solid var(--rand);border-radius:28px;padding:clamp(22px,3.5vw,40px);flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
 .schritt p{font-size:clamp(32px,4.4vw,46px);line-height:1.3;margin:0}
 .schritt img{max-width:100%;max-height:38vh;border-radius:18px;align-self:center;object-fit:contain}
@@ -203,13 +205,19 @@ function liste(b){
     </div>`;
 }
 
+function fortschritt(nr, alle){
+  const p = Math.round(nr/alle*100);
+  return `<div class="fortschritt" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}">
+    <div class="zeile"><span>Schritt ${nr} von ${alle}</span><span class="prozent">${p} % geschafft</span></div>
+    <div class="balken"><div class="voll" style="width:${p}%"></div>${Array.from({length:alle-1},(_,i)=>`<i class="teil" style="left:calc(${(i+1)/alle*100}% - 2px)"></i>`).join('')}</div>
+  </div>`;
+}
 function schritt(b, a, n){
   const s = a.schritte[n], letzter = n === a.schritte.length-1;
   app.innerHTML = kopf(b.id, b.titel) + `
     <div style="--f:${esc(b.farbe)};display:flex;flex-direction:column;flex:1;min-height:0">
       <div class="oben"><p class="anl-titel">${esc(a.titel)}</p>
-      <div class="punkte" aria-hidden="true">${a.schritte.map((_,i)=>`<i class="${i<=n?'an':''}"></i>`).join('')}</div>
-      <p class="zaehler">Schritt ${n+1} von ${a.schritte.length}</p></div>
+      ${fortschritt(n+1, a.schritte.length)}</div>
       <div class="schritt${s.bild?' mit-bild':''}">
         ${s.bild?`<img src="${esc(s.bild)}" alt="">`:''}
         <div class="txt">
