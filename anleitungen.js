@@ -180,5 +180,16 @@ window.HELFERLI = {
         }
       ]
     }
+  ],
+
+  /* Große Knöpfe auf der Startseite, die direkt eine Internetseite öffnen. */
+  links: [
+    {
+      titel: "SUPERillu lesen",
+      url: "https://superillu-epaper.de/",
+      bild: "bilder/kachel-superillu.jpg",
+      icon: "zeitung",
+      farbe: "#c8323c"
+    }
   ]
 };

@@ -40,7 +40,7 @@ main.fix{height:100vh;height:100dvh}
 .gruss p{font-size:clamp(24px,3vw,30px);color:var(--leise);margin:0 0 20px}
 .kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;flex:1}
 @media (max-width:520px){.kacheln{grid-template-columns:1fr}}
-.kachel{background:var(--f);color:#fff;border-radius:28px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:clamp(120px,19vh,240px);text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.kachel{text-decoration:none;background:var(--f);color:#fff;border-radius:28px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:clamp(120px,19vh,240px);text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .kachel:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .kachel svg{width:clamp(60px,9vh,96px);height:clamp(60px,9vh,96px)}
 .kachel b{font-size:clamp(32px,4vw,42px);line-height:1.1}
@@ -121,6 +121,7 @@ const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const ICON = {
+  zeitung:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 12h36v40H16a6 6 0 0 1-6-6z"/><path d="M46 22h8v24a6 6 0 0 1-6 6h-2"/><path d="M18 22h20M18 31h20M18 40h12"/></svg>',
   tv:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="6" y="12" width="52" height="34" rx="4"/><path d="M22 56h20M32 46v10"/></svg>',
   musik:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M24 48V12l30-6v36"/><circle cx="16" cy="48" r="8"/><circle cx="46" cy="42" r="8"/></svg>',
   computer:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="8" y="10" width="48" height="32" rx="3"/><path d="M4 52h56l-6-10H10z"/></svg>',
@@ -190,6 +191,7 @@ function start(){
     <div class="gruss"><h1>${tageszeit()}, ${esc(D.name)}!</h1><p>Heute ist ${datum()}. Wobei soll ich helfen?</p></div>
     <div class="kacheln">
       ${D.bereiche.map(b=>`<button class="kachel${b.bild?' foto':''}" style="--f:${esc(b.farbe)}${b.bild?`;--bild:url('${esc(b.bild)}')`:''}" data-geh="${esc(b.id)}"><span class="ico">${ICON[b.icon]||''}</span><b>${esc(b.titel)}</b></button>`).join('')}
+      ${(D.links||[]).map(l=>`<a class="kachel${l.bild?' foto':''}" href="${esc(l.url)}" target="_blank" rel="noopener" style="--f:${esc(l.farbe)}${l.bild?`;--bild:url('${esc(l.bild)}')`:''}"><span class="ico">${ICON[l.icon]||''}</span><b>${esc(l.titel)}</b></a>`).join('')}
     </div>`;
 }
 
