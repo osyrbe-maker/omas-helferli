@@ -1,6 +1,6 @@
 /* Hält Omas Helferli auch ohne Internet bereit.
    Nach jeder Änderung an den Anleitungen die Versionsnummer erhöhen. */
-const VERSION = 'helferli-29';
+const VERSION = 'helferli-30';
 try { importScripts('./toene.js'); } catch (e) {}
 const DATEIEN = ['./', './index.html', './anleitungen.js', './manifest.webmanifest', './icon-maskable.png', './icon-192.png', './icon-512.png', './bilder/familie.jpg', './bilder/logo-schriftzug.png', './toene.js'].concat(Object.values(self.TOENE || {}).map(d => './' + d));
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(DATEIEN))); self.skipWaiting(); });
